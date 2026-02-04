@@ -1,0 +1,90 @@
+<aside class="sidebar" [class.collapsed]="!isOpen">
+  <div class="sidebar-header">
+    <div class="logo">
+      @if (isOpen) {
+        <span class="logo-text">Admin Panel</span>
+      } @else {
+        <span class="logo-icon">A</span>
+      }
+    </div>
+    <button class="toggle-btn" [class.expand]="!isOpen" (click)="onToggle()" [title]="isOpen ? 'Collapse sidebar' : 'Expand sidebar'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        @if (isOpen) {
+          <path d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+        } @else {
+          <path d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+        }
+      </svg>
+    </button>
+  </div>
+
+  <!-- Home Link -->
+  <div class="home-link-container">
+    <a routerLink="/" class="home-link" title="Go to Home">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      @if (isOpen) {
+        <span class="home-label">Go to Home</span>
+      }
+    </a>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (item of items; track item.route) {
+      @if (item.children && item.children.length > 0) {
+        <div class="nav-section" [class.expanded]="isSectionExpanded(item.label)" [class.child-active]="isChildActive(item)">
+          <button class="nav-item section-toggle" (click)="toggleSection(item.label)" [title]="item.label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="getIcon(item.icon)"></path>
+            </svg>
+            @if (isOpen) {
+              <span class="nav-label">{{ item.label }}</span>
+              <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            }
+          </button>
+          @if (isOpen && isSectionExpanded(item.label)) {
+            <div class="nav-children">
+              @for (child of item.children; track child.route) {
+                <a [routerLink]="child.route" routerLinkActive="active" class="nav-item child-item" [title]="child.label">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path [attr.d]="getIcon(child.icon)"></path>
+                  </svg>
+                  <span class="nav-label">{{ child.label }}</span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.route === '/admin'}" class="nav-item" [title]="item.label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path [attr.d]="getIcon(item.icon)"></path>
+          </svg>
+          @if (isOpen) {
+            <span class="nav-label">{{ item.label }}</span>
+          }
+        </a>
+      }
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    @if (authService.user(); as user) {
+      <div class="user-info">
+        <div class="user-avatar">
+          {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+        </div>
+        @if (isOpen) {
+          <div class="user-details">
+            <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+            <span class="user-role">{{ authService.isAdmin() ? 'Admin' : 'User' }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</aside>

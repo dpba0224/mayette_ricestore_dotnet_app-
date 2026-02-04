@@ -1,0 +1,152 @@
+<app-modal [open]="isOpen" [title]="'Edit Product'" (openChange)="close()">
+  <form class="product-edit-form" (ngSubmit)="onSubmit()">
+    @if (product) {
+      <!-- Product Image Section -->
+      <div class="image-section">
+        <label class="section-label">Product Image</label>
+        <div class="image-upload-container">
+          <!-- Current/Preview Image -->
+          <div class="image-preview-box">
+            @if (imagePreview()) {
+              <img [src]="imagePreview()" alt="New image preview" />
+              <button type="button" class="remove-image-btn" (click)="removeSelectedImage()" title="Remove selected image">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            } @else {
+              <img [src]="product.image" [alt]="product.productName" />
+            }
+          </div>
+
+          <!-- Upload Button -->
+          <div class="image-upload-actions">
+            <label class="upload-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              {{ selectedImage() ? 'Change Image' : 'Upload New Image' }}
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onImageSelected($event)"
+                hidden
+              />
+            </label>
+            @if (selectedImage()) {
+              <span class="file-name">{{ selectedImage()?.name }}</span>
+            }
+          </div>
+        </div>
+        <span class="product-id">ID: {{ product.productId }}</span>
+      </div>
+
+      <!-- Product Name -->
+      <div class="form-group">
+        <label for="productName">Product Name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="productName"
+          [ngModel]="productName()"
+          (ngModelChange)="productName.set($event)"
+          name="productName"
+          placeholder="Enter product name"
+          required
+        />
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          [ngModel]="description()"
+          (ngModelChange)="description.set($event)"
+          name="description"
+          placeholder="Enter product description"
+          rows="4"
+        ></textarea>
+      </div>
+
+      <!-- Price and Discount Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Price (₱) <span class="required">*</span></label>
+          <input
+            type="number"
+            id="price"
+            [ngModel]="price()"
+            (ngModelChange)="price.set($event)"
+            name="price"
+            placeholder="0.00"
+            step="0.01"
+            min="0"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="discount">Discount (%)</label>
+          <input
+            type="number"
+            id="discount"
+            [ngModel]="discount()"
+            (ngModelChange)="discount.set($event)"
+            name="discount"
+            placeholder="0"
+            min="0"
+            max="100"
+          />
+        </div>
+      </div>
+
+      <!-- Discounted Price Preview -->
+      @if (discount() > 0) {
+        <div class="discounted-price-preview">
+          <span class="label">Discounted Price:</span>
+          <span class="price">₱{{ discountedPricePreview.toFixed(2) }}</span>
+          <span class="savings">(Save {{ discount() }}%)</span>
+        </div>
+      }
+
+      <!-- Quantity -->
+      <div class="form-group">
+        <label for="quantity">Stock Quantity <span class="required">*</span></label>
+        <input
+          type="number"
+          id="quantity"
+          [ngModel]="quantity()"
+          (ngModelChange)="quantity.set($event)"
+          name="quantity"
+          placeholder="0"
+          min="0"
+          required
+        />
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="close()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-save"
+          [disabled]="productService.isUpdating() || isUploadingImage()">
+          @if (productService.isUpdating() || isUploadingImage()) {
+            <span class="spinner"></span>
+            @if (isUploadingImage()) {
+              Uploading Image...
+            } @else {
+              Saving...
+            }
+          } @else {
+            Save Changes
+          }
+        </button>
+      </div>
+    }
+  </form>
+</app-modal>

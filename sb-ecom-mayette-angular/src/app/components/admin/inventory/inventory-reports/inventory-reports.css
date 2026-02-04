@@ -1,0 +1,45 @@
+.inventory-reports { padding: 1.5rem; }
+.page-header { margin-bottom: 1.5rem; }
+.page-header h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0; }
+.page-header p { color: var(--text-secondary); margin: 0; }
+.reports-layout { display: grid; grid-template-columns: 350px 1fr; gap: 1.5rem; }
+@media (max-width: 900px) { .reports-layout { grid-template-columns: 1fr; } }
+.report-selector { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; height: fit-content; }
+.report-selector h3 { font-size: 1rem; font-weight: 600; margin: 0 0 1rem 0; }
+.report-options { display: flex; flex-direction: column; gap: 0.75rem; }
+.report-option { padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.report-option:hover { background: var(--bg-tertiary); }
+.report-option.selected { border-color: var(--primary-color); background: rgba(99, 102, 241, 0.05); }
+.report-option-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
+.radio { width: 18px; height: 18px; border: 2px solid var(--border-color); border-radius: 50%; position: relative; }
+.radio.checked { border-color: var(--primary-color); }
+.radio.checked::after { content: ''; position: absolute; top: 3px; left: 3px; width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%; }
+.report-label { font-weight: 500; }
+.report-description { margin: 0; font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.625rem; }
+.date-filters { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+.date-filters h4 { font-size: 0.875rem; font-weight: 600; margin: 0 0 0.75rem 0; }
+.date-inputs { display: flex; gap: 1rem; }
+.date-inputs .form-group { flex: 1; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); }
+.form-group input { width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-primary); color: var(--text-primary); }
+.generate-btn { width: 100%; margin-top: 1.5rem; padding: 0.875rem; background: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 1rem; }
+.generate-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.report-preview { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; min-height: 400px; }
+.preview-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color); }
+.preview-header h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+.export-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; color: var(--text-primary); font-size: 0.875rem; }
+.export-btn svg { width: 18px; height: 18px; }
+.export-btn:hover { background: var(--bg-primary); }
+.loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem; }
+.spinner { width: 40px; height: 40px; border: 3px solid var(--border-color); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: var(--text-secondary); }
+.empty-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; text-align: center; }
+.empty-preview svg { width: 64px; height: 64px; color: var(--text-secondary); margin-bottom: 1rem; }
+.empty-preview p { color: var(--text-secondary); max-width: 300px; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+th { background: var(--bg-tertiary); font-weight: 600; color: var(--text-secondary); font-size: 0.75rem; text-transform: uppercase; position: sticky; top: 0; }
+td { font-size: 0.875rem; }
+tbody tr:hover { background: var(--bg-tertiary); }

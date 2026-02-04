@@ -1,0 +1,28 @@
+<div class="input-field-container">
+  @if (label) {
+    <label [for]="id" class="input-label">
+      {{ label }}
+      @if (required) {
+        <span class="required-mark">*</span>
+      }
+    </label>
+  }
+  <input
+    [type]="type"
+    [id]="id"
+    [name]="id"
+    [placeholder]="placeholder"
+    [value]="value"
+    [disabled]="disabled"
+    [class.has-error]="hasError && touched"
+    [attr.minlength]="minLength"
+    [attr.maxlength]="maxLength"
+    [attr.pattern]="pattern || null"
+    (input)="onInputChange($event)"
+    (blur)="onBlur()"
+    class="input-field"
+  />
+  @if (hasError && touched && errorMessage) {
+    <span class="error-text">{{ errorMessage }}</span>
+  }
+</div>

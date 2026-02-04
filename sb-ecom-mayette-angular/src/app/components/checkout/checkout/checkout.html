@@ -1,0 +1,143 @@
+<div class="checkout-container">
+  <div class="checkout-header">
+    <h1>Checkout</h1>
+    <div class="progress-steps">
+      <div class="step" [class.active]="currentStep() >= 1" [class.completed]="currentStep() > 1" (click)="goToStep(1)">
+        <span class="step-number">1</span>
+        <span class="step-label">Address</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep() > 1"></div>
+      <div class="step" [class.active]="currentStep() >= 2" [class.completed]="currentStep() > 2" (click)="goToStep(2)">
+        <span class="step-number">2</span>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep() > 2"></div>
+      <div class="step" [class.active]="currentStep() >= 3">
+        <span class="step-number">3</span>
+        <span class="step-label">Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="checkout-content">
+    <div class="checkout-main">
+      @if (currentStep() === 1) {
+        <div class="step-content">
+          <div class="section-header">
+            <h2>Delivery Address</h2>
+            <button class="add-address-btn" (click)="toggleAddressForm()">
+              @if (showAddressForm()) {
+                Cancel
+              } @else {
+                + Add New Address
+              }
+            </button>
+          </div>
+
+          @if (showAddressForm()) {
+            <app-address-form
+              (addressSaved)="onAddressAdded($event)"
+              (cancelled)="toggleAddressForm()">
+            </app-address-form>
+          }
+
+          <app-address-list></app-address-list>
+
+          <div class="step-actions">
+            <a routerLink="/cart" class="back-link">Back to Cart</a>
+            <button class="next-btn" (click)="nextStep()" [disabled]="!addressService.selectedAddress()">
+              Continue to Payment
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (currentStep() === 2) {
+        <div class="step-content">
+          <h2>Payment Method</h2>
+
+          <div class="payment-methods">
+            <div class="payment-option" [class.selected]="selectedPaymentMethod() === 'COD'" (click)="selectPaymentMethod('COD')">
+              <div class="payment-radio">
+                <div class="radio-inner"></div>
+              </div>
+              <div class="payment-info">
+                <span class="payment-name">Cash on Delivery</span>
+                <span class="payment-desc">Pay when you receive your order</span>
+              </div>
+            </div>
+
+            <div class="payment-option" [class.selected]="selectedPaymentMethod() === 'CARD'" (click)="selectPaymentMethod('CARD')">
+              <div class="payment-radio">
+                <div class="radio-inner"></div>
+              </div>
+              <div class="payment-info">
+                <span class="payment-name">Credit/Debit Card</span>
+                <span class="payment-desc">Pay securely with your card</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button class="back-btn" (click)="prevStep()">Back</button>
+            <button class="next-btn" (click)="nextStep()">Review Order</button>
+          </div>
+        </div>
+      }
+
+      @if (currentStep() === 3) {
+        <div class="step-content">
+          <h2>Review Your Order</h2>
+
+          <div class="review-section">
+            <h3>Delivery Address</h3>
+            @if (addressService.selectedAddress(); as address) {
+              <div class="address-preview">
+                <p>{{ address.buildingName }}, {{ address.street }}</p>
+                <p>{{ address.city }}, {{ address.state }} - {{ address.pincode }}</p>
+                <p>{{ address.country }}</p>
+              </div>
+            }
+          </div>
+
+          <div class="review-section">
+            <h3>Payment Method</h3>
+            <p class="payment-preview">{{ selectedPaymentMethod() === 'COD' ? 'Cash on Delivery' : 'Credit/Debit Card' }}</p>
+          </div>
+
+          <div class="review-section">
+            <h3>Order Items</h3>
+            <div class="order-items">
+              @for (item of cartService.cart(); track item.productId) {
+                <div class="order-item">
+                  <img [src]="item.image" [alt]="item.productName" />
+                  <div class="item-details">
+                    <span class="item-name">{{ item.productName }}</span>
+                    <span class="item-qty">Qty: {{ item.quantity }}</span>
+                  </div>
+                  <span class="item-price">${{ (item.discountedPrice * item.quantity).toFixed(2) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button class="back-btn" (click)="prevStep()">Back</button>
+            <button class="place-order-btn" (click)="placeOrder()" [disabled]="isProcessing()">
+              @if (isProcessing()) {
+                <span class="spinner"></span>
+                Processing...
+              } @else {
+                Place Order - ${{ cartService.totalPrice().toFixed(2) }}
+              }
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="checkout-sidebar">
+      <app-order-summary></app-order-summary>
+    </div>
+  </div>
+</div>

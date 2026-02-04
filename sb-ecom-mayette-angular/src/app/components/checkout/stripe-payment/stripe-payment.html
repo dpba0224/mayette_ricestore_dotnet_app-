@@ -1,0 +1,35 @@
+@if (isLoading()) {
+  <div class="stripe-loading">
+    <app-skeleton width="100%" height="300px"></app-skeleton>
+  </div>
+} @else if (errorMessage()) {
+  <app-error-page [message]="errorMessage()!" [showHomeLink]="false"></app-error-page>
+} @else {
+  <div class="stripe-payment-container">
+    <div class="payment-header">
+      <div class="secure-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Secure Payment</span>
+      </div>
+    </div>
+
+    <app-payment-form
+      [totalPrice]="totalPrice()"
+      [isLoading]="false"
+      (paymentSubmit)="onPaymentSubmit($event)">
+    </app-payment-form>
+
+    <div class="payment-footer">
+      <p class="powered-by">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+          <line x1="1" y1="10" x2="23" y2="10"></line>
+        </svg>
+        Powered by Stripe
+      </p>
+    </div>
+  </div>
+}

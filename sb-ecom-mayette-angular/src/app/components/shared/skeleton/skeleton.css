@@ -1,0 +1,93 @@
+/* ===== Base Skeleton ===== */
+.skeleton {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.skeleton:last-child {
+  margin-bottom: 0;
+}
+
+.skeleton.animated {
+  animation: shimmer 1.5s infinite;
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    rgba(201, 168, 108, 0.1) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ===== Skeleton Card ===== */
+.skeleton-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.skeleton-card.animated .skeleton-image,
+.skeleton-card.animated .skeleton-line {
+  animation: shimmer 1.5s infinite;
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    rgba(201, 168, 108, 0.1) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ===== Skeleton Image ===== */
+.skeleton-image {
+  width: 100%;
+  height: 180px;
+  background: var(--bg-tertiary);
+}
+
+/* ===== Skeleton Content ===== */
+.skeleton-content {
+  padding: var(--spacing-lg);
+}
+
+/* ===== Skeleton Line ===== */
+.skeleton-line {
+  height: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.skeleton-line:last-child {
+  margin-bottom: 0;
+}
+
+.skeleton-line.short {
+  height: 0.875rem;
+  width: 60%;
+}
+
+.skeleton-line.medium {
+  width: 80%;
+}
+
+.skeleton-line.title {
+  height: 1.25rem;
+  width: 70%;
+}
+
+.skeleton-line.price {
+  height: 1.5rem;
+  width: 40%;
+}

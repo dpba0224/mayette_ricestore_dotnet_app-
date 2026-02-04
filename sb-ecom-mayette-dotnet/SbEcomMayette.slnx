@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SbEcomMayette.API/SbEcomMayette.API.csproj" />
+  <Project Path="SbEcomMayette.Application/SbEcomMayette.Application.csproj" />
+  <Project Path="SbEcomMayette.Domain/SbEcomMayette.Domain.csproj" />
+  <Project Path="SbEcomMayette.Infrastructure/SbEcomMayette.Infrastructure.csproj" />
+</Solution>

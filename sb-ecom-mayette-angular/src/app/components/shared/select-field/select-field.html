@@ -1,0 +1,57 @@
+<div class="select-field-container">
+  @if (label) {
+    <label class="select-label">{{ label }}</label>
+  }
+  <div class="select-wrapper">
+    <button type="button" class="select-button" (click)="toggleDropdown()">
+      <span class="select-value" [class.placeholder]="!selected">
+        {{ getDisplayValue() }}
+      </span>
+      <svg
+        class="select-arrow"
+        [class.rotated]="isOpen()"
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    @if (isOpen()) {
+      <div class="select-dropdown">
+        @for (option of options; track option[valueKey]) {
+          <button
+            type="button"
+            class="select-option"
+            [class.selected]="isSelected(option)"
+            (click)="selectOption(option)">
+            <span class="option-text">{{ option[displayKey] }}</span>
+            @if (isSelected(option)) {
+              <svg
+                class="check-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            }
+          </button>
+        } @empty {
+          <div class="no-options">No options available</div>
+        }
+      </div>
+    }
+  </div>
+</div>

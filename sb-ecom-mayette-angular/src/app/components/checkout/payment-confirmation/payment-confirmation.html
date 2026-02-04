@@ -1,0 +1,86 @@
+<div class="confirmation-container">
+  @if (orderService.isLoading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading order details...</p>
+    </div>
+  } @else if (orderService.currentOrder(); as order) {
+    <div class="confirmation-card">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+
+      <h1>Order Confirmed!</h1>
+      <p class="subtitle">Thank you for your purchase</p>
+
+      <div class="order-info">
+        <div class="info-row">
+          <span class="label">Order ID</span>
+          <span class="value">#{{ order.orderId }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Order Date</span>
+          <span class="value">{{ order.orderDate | date:'medium' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Payment Method</span>
+          <span class="value">{{ order.payment.pgName }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Status</span>
+          <span class="value status">{{ order.orderStatus }}</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="order-items">
+        <h3>Order Items</h3>
+        @for (item of order.orderItems; track item.orderItemId) {
+          <div class="item">
+            <img [src]="item.image" [alt]="item.productName" />
+            <div class="item-details">
+              <span class="item-name">{{ item.productName }}</span>
+              <span class="item-qty">Qty: {{ item.quantity }}</span>
+            </div>
+            <span class="item-price">${{ item.orderedProductPrice.toFixed(2) }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="delivery-address">
+        <h3>Delivery Address</h3>
+        <p>{{ order.address.buildingName }}, {{ order.address.street }}</p>
+        <p>{{ order.address.city }}, {{ order.address.state }} - {{ order.address.pincode }}</p>
+        <p>{{ order.address.country }}</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="total-row">
+        <span>Total Paid</span>
+        <span class="total-amount">${{ order.totalAmount.toFixed(2) }}</span>
+      </div>
+
+      <div class="actions">
+        <a routerLink="/" class="continue-btn">Continue Shopping</a>
+      </div>
+    </div>
+  } @else {
+    <div class="error-state">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <h2>Order Not Found</h2>
+      <p>We couldn't find your order details.</p>
+      <a routerLink="/" class="continue-btn">Go to Home</a>
+    </div>
+  }
+</div>

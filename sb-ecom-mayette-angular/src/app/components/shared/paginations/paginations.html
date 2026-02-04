@@ -1,0 +1,36 @@
+@if (totalPages > 1) {
+  <nav class="pagination-container">
+    <!-- Previous Button -->
+    <button
+      class="pagination-btn"
+      [disabled]="effectiveCurrentPage === 1"
+      (click)="goToPrevious()"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+
+    <!-- Page Numbers -->
+    @for (page of pages; track page) {
+      <button
+        class="pagination-btn"
+        [class.active]="page === effectiveCurrentPage"
+        (click)="onPageClick(page)"
+      >
+        {{ page }}
+      </button>
+    }
+
+    <!-- Next Button -->
+    <button
+      class="pagination-btn"
+      [disabled]="effectiveCurrentPage === totalPages"
+      (click)="goToNext()"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+      </svg>
+    </button>
+  </nav>
+}

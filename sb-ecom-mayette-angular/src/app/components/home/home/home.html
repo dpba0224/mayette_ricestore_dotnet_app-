@@ -1,0 +1,108 @@
+<div class="home-container">
+  <!-- Hero Banner -->
+  <section class="banner-section">
+    <app-hero-banner />
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="section-header">
+      <span class="section-label">Our Collection</span>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Discover our bestseller products, carefully selected just for you</p>
+    </div>
+
+    @if (productService.isLoading()) {
+      <div class="products-grid">
+        @for (item of [1,2,3,4]; track item) {
+          <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-content">
+              <div class="skeleton-title"></div>
+              <div class="skeleton-text"></div>
+              <div class="skeleton-price"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (productService.errorMessage()) {
+      <div class="error-container">
+        <div class="error-icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="error-icon">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+        </div>
+        <span class="error-message">{{ productService.errorMessage() }}</span>
+        <button class="retry-btn" (click)="productService.fetchProducts()">Try Again</button>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (product of productService.products()?.slice(0, 8); track product.productId) {
+          <app-product-card
+            [productId]="product.productId"
+            [productName]="product.productName"
+            [image]="product.image"
+            [description]="product.description"
+            [quantity]="product.quantity"
+            [price]="product.price"
+            [discount]="product.discount"
+            [discountedPrice]="product.discountedPrice"
+          />
+        }
+      </div>
+
+      <div class="view-all-container">
+        <a routerLink="/products" class="view-all-btn">
+          <span>View All Products</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    }
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Free Shipping</h3>
+        <p class="feature-description">Free shipping on orders over a certain amount</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Secure Payment</h3>
+        <p class="feature-description">100% secure payment methods available</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Quality Products</h3>
+        <p class="feature-description">Premium quality products guaranteed</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">24/7 Support</h3>
+        <p class="feature-description">Dedicated customer support team</p>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,93 @@
+<div class="purchase-orders">
+  <div class="page-header">
+    <div>
+      <h1>Purchase Orders</h1>
+      <p>Manage inventory purchase orders</p>
+    </div>
+    <button class="add-btn" (click)="openCreateModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+      </svg>
+      New Purchase Order
+    </button>
+  </div>
+
+  <div class="filters-bar">
+    <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); onFilterChange()">
+      <option value="ALL">All Statuses</option>
+      <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+    </select>
+  </div>
+
+  <div class="loading" *ngIf="poService.isLoading()">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="table-container" *ngIf="!poService.isLoading()">
+    <table>
+      <thead>
+        <tr>
+          <th>PO Number</th>
+          <th>Supplier</th>
+          <th>Order Date</th>
+          <th>Expected Delivery</th>
+          <th>Total Amount</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let po of poService.purchaseOrders()">
+          <td class="po-number">{{ po.poNumber }}</td>
+          <td>{{ po.supplierName }}</td>
+          <td>{{ formatDate(po.orderDate) }}</td>
+          <td>{{ po.expectedDeliveryDate ? formatDate(po.expectedDeliveryDate) : '-' }}</td>
+          <td class="amount">{{ formatCurrency(po.totalAmount) }}</td>
+          <td><span class="status-badge" [ngClass]="getStatusClass(po.status)">{{ po.status }}</span></td>
+          <td class="actions">
+            <button *ngIf="po.status === 'DRAFT'" class="action-btn" (click)="submitForApproval(po)" title="Submit">Submit</button>
+            <button *ngIf="po.status === 'PENDING'" class="action-btn primary" (click)="approve(po)" title="Approve">Approve</button>
+            <button *ngIf="po.status === 'RECEIVED'" class="action-btn success" (click)="complete(po)" title="Complete">Complete</button>
+            <button *ngIf="po.status !== 'COMPLETED' && po.status !== 'CANCELLED' && po.status !== 'RECEIVED'" class="action-btn danger" (click)="cancel(po)" title="Cancel">Cancel</button>
+          </td>
+        </tr>
+        <tr *ngIf="poService.purchaseOrders().length === 0">
+          <td colspan="7" class="empty">No purchase orders found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-paginations *ngIf="poService.pagination().totalPages > 1" [pagination]="poService.pagination()" (pageChange)="onPageChange($event)"></app-paginations>
+
+  <!-- Create Modal -->
+  <div class="modal-overlay" *ngIf="showCreateModal()" (click)="closeCreateModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Create Purchase Order</h2>
+        <button class="close-btn" (click)="closeCreateModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Supplier *</label>
+          <select [ngModel]="newPO().supplierId" (ngModelChange)="updateSupplierId($event)">
+            <option [value]="0">Select Supplier</option>
+            <option *ngFor="let s of supplierService.suppliers()" [value]="s.supplierId">{{ s.name }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Expected Delivery Date</label>
+          <input type="date" [ngModel]="newPO().expectedDeliveryDate" (ngModelChange)="updateExpectedDeliveryDate($event)" />
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea [ngModel]="newPO().notes" (ngModelChange)="updateNotes($event)" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeCreateModal()">Cancel</button>
+        <button class="btn-primary" (click)="createPurchaseOrder()">Create</button>
+      </div>
+    </div>
+  </div>
+</div>

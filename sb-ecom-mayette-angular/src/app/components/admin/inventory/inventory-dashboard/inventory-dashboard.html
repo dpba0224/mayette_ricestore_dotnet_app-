@@ -1,0 +1,124 @@
+<div class="inventory-dashboard">
+  <div class="dashboard-header">
+    <h1>Inventory Dashboard</h1>
+    <p>Overview of your inventory status</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card warning">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="getStatIcon('low-stock')" />
+        </svg>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ inventoryService.lowStockCount() }}</span>
+        <span class="stat-label">Low Stock Items</span>
+      </div>
+      <a routerLink="/admin/inventory/stock" class="stat-link">View All</a>
+    </div>
+
+    <div class="stat-card primary">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="getStatIcon('inventory')" />
+        </svg>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ stats().totalProducts }}</span>
+        <span class="stat-label">Total Products</span>
+      </div>
+      <a routerLink="/admin/inventory/stock" class="stat-link">Manage</a>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="getStatIcon('valuation')" />
+        </svg>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ formatCurrency(stats().totalInventoryValue) }}</span>
+        <span class="stat-label">Inventory Value</span>
+      </div>
+      <a routerLink="/admin/inventory/reports" class="stat-link">Reports</a>
+    </div>
+
+    <div class="stat-card info">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="getStatIcon('batches')" />
+        </svg>
+      </div>
+      <div class="stat-content">
+        <span class="stat-value">{{ stats().expiringBatches }}</span>
+        <span class="stat-label">Expiring Batches</span>
+      </div>
+      <a routerLink="/admin/inventory/batches" class="stat-link">View</a>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/admin/inventory/adjustments" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+        <span>Adjust Stock</span>
+      </a>
+      <a routerLink="/admin/inventory/purchase-orders" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <span>Purchase Orders</span>
+      </a>
+      <a routerLink="/admin/inventory/suppliers" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span>Manage Suppliers</span>
+      </a>
+      <a routerLink="/admin/inventory/reports" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span>View Reports</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Low Stock Alerts -->
+  <div class="low-stock-section" *ngIf="inventoryService.lowStockAlerts().length > 0">
+    <div class="section-header">
+      <h2>Low Stock Alerts</h2>
+      <a routerLink="/admin/inventory/stock" class="view-all-link">View All</a>
+    </div>
+    <div class="alerts-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Current Qty</th>
+            <th>Reorder Level</th>
+            <th>Deficit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let alert of inventoryService.lowStockAlerts()">
+            <td class="product-cell">
+              <span class="product-name">{{ alert.productName }}</span>
+            </td>
+            <td>{{ alert.categoryName }}</td>
+            <td class="qty-cell danger">{{ alert.currentQuantity }}</td>
+            <td>{{ alert.reorderLevel }}</td>
+            <td class="deficit-cell">-{{ alert.deficit }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

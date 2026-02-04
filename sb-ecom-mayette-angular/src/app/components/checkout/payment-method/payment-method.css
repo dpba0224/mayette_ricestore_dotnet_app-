@@ -1,0 +1,113 @@
+.payment-method-container {
+  max-width: 28rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.payment-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 1.5rem 0;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.payment-option:hover {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+}
+
+.payment-option.selected {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.payment-option input[type="radio"] {
+  display: none;
+}
+
+.option-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.option-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  background-color: #f1f5f9;
+}
+
+.stripe-icon {
+  color: #6366f1;
+}
+
+.paypal-icon {
+  color: #0070ba;
+}
+
+.option-label {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.option-description {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-left: auto;
+}
+
+.radio-indicator {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.payment-option.selected .radio-indicator {
+  border-color: #3b82f6;
+}
+
+.payment-option.selected .radio-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: #3b82f6;
+  border-radius: 50%;
+}
+
+@media (max-width: 640px) {
+  .option-description {
+    display: none;
+  }
+}

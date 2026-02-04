@@ -1,0 +1,41 @@
+<div class="products-container">
+  <!-- Filter -->
+  <app-filter [categories]="categoryService.categories()" />
+
+  @if (productService.isLoading()) {
+    <app-loader text="We are opening our store for you..." />
+  } @else if (productService.errorMessage()) {
+    <div class="error-container">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="error-icon">
+        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+      </svg>
+      <span class="error-message">{{ productService.errorMessage() }}</span>
+    </div>
+  } @else {
+    <div class="products-content">
+      <!-- Products Grid -->
+      <div class="products-grid">
+        @for (product of productService.products(); track product.productId) {
+          <app-product-card
+            [productId]="product.productId"
+            [productName]="product.productName"
+            [image]="product.image"
+            [description]="product.description"
+            [quantity]="product.quantity"
+            [price]="product.price"
+            [discount]="product.discount"
+            [discountedPrice]="product.discountedPrice"
+          />
+        }
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-container">
+        <app-paginations
+          [numberOfPage]="productService.pagination().totalPages"
+          [totalProducts]="productService.pagination().totalElements"
+        />
+      </div>
+    </div>
+  }
+</div>

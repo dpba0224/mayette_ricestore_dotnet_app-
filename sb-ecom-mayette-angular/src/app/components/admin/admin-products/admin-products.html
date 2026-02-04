@@ -1,0 +1,133 @@
+<div class="admin-products">
+  <div class="page-header">
+    <h1>Products</h1>
+    <button class="add-btn" (click)="goToAddProduct()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 4v16m8-8H4"></path>
+      </svg>
+      Add Product
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="M21 21l-4.35-4.35"></path>
+      </svg>
+      <input
+        type="text"
+        placeholder="Search products..."
+        [ngModel]="searchKeyword()"
+        (ngModelChange)="searchKeyword.set($event)"
+        (keyup.enter)="onSearch()"
+      />
+    </div>
+    <button class="search-btn" (click)="onSearch()">Search</button>
+  </div>
+
+  @if (productService.isLoading()) {
+    <div class="loading">Loading products...</div>
+  } @else if (productService.products()?.length === 0) {
+    <div class="empty-state">
+      <p>No products found</p>
+    </div>
+  } @else {
+    <div class="products-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Discount</th>
+            <th>Stock</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of productService.products(); track product.productId) {
+            <tr>
+              <td>
+                <img [src]="product.image" [alt]="product.productName" class="product-image" />
+              </td>
+              <td>
+                <span class="product-name">{{ product.productName }}</span>
+              </td>
+              <td>
+                <span class="price">₱ {{ (product.price ?? 0).toFixed(2) }}</span>
+              </td>
+              <td>
+                @if (product.discount > 0) {
+                  <span class="discount">{{ product.discount }}% off</span>
+                } @else {
+                  <span class="no-discount">-</span>
+                }
+              </td>
+              <td>
+                <span class="stock" [class.low]="product.quantity < 10">{{ product.quantity }}</span>
+              </td>
+              <td>
+                <button
+                  class="feature-btn"
+                  [class.featured]="isProductFeatured(product.productId)"
+                  (click)="toggleFeaturedProduct(product)"
+                  [title]="isProductFeatured(product.productId) ? 'Remove from featured' : 'Add to featured'"
+                >
+                  @if (isProductFeatured(product.productId)) {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    Remove as Featured
+                  } @else {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    Feature Product
+                  }
+                </button>
+              </td>
+              <td>
+                <div class="actions">
+                  <button class="action-btn edit" title="Edit" (click)="openEditModal(product)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                  </button>
+                  <button class="action-btn delete" title="Delete" (click)="openDeleteModal(product)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-paginations
+      [pagination]="productService.pagination()"
+      (pageChange)="onPageChange($event)"
+    ></app-paginations>
+  }
+</div>
+
+<app-delete-modal
+  [isOpen]="showDeleteModal()"
+  [title]="'Delete Product'"
+  [message]="'Are you sure you want to delete ' + (productToDelete()?.productName || 'this product') + '? This action cannot be undone.'"
+  (confirm)="confirmDelete()"
+  (cancel)="closeDeleteModal()"
+></app-delete-modal>
+
+<app-product-edit-modal
+  [isOpen]="showEditModal()"
+  [product]="productToEdit()"
+  (isOpenChange)="closeEditModal()"
+  (productUpdated)="onProductUpdated($event)"
+></app-product-edit-modal>

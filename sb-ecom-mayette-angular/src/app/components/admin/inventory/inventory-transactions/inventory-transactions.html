@@ -1,0 +1,80 @@
+<div class="inventory-transactions">
+  <div class="page-header">
+    <h1>Transaction History</h1>
+    <p>View all inventory movement records</p>
+  </div>
+
+  <div class="filters-bar">
+    <div class="filter-group">
+      <label>Transaction Type</label>
+      <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event); onFilterChange()">
+        <option value="ALL">All Types</option>
+        <option *ngFor="let type of transactionTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="inventoryService.isLoading()">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="table-container" *ngIf="!inventoryService.isLoading()">
+    <table>
+      <thead>
+        <tr>
+          <th>Date/Time</th>
+          <th>Type</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Reference</th>
+          <th>Reason</th>
+          <th>Performed By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of inventoryService.transactions()">
+          <td class="date-cell">{{ formatDate(tx.transactionDate) }}</td>
+          <td>
+            <span class="type-badge" [ngClass]="getTypeClass(tx.transactionType)">
+              <span class="type-icon">{{ getTypeIcon(tx.transactionType) }}</span>
+              {{ tx.transactionType }}
+            </span>
+          </td>
+          <td class="product-cell">{{ tx.productName }}</td>
+          <td class="quantity-cell" [class.positive]="tx.transactionType === 'IN'" [class.negative]="tx.transactionType === 'OUT'">
+            {{ tx.transactionType === 'IN' ? '+' : tx.transactionType === 'OUT' ? '-' : '' }}{{ tx.quantity }}
+          </td>
+          <td class="reference-cell">
+            <span class="reference-type">{{ tx.referenceType || '-' }}</span>
+            <span class="reference-id" *ngIf="tx.referenceId">#{{ tx.referenceId }}</span>
+          </td>
+          <td class="reason-cell">{{ tx.reason || '-' }}</td>
+          <td class="user-cell">{{ tx.performedByName || 'System' }}</td>
+        </tr>
+        <tr *ngIf="inventoryService.transactions().length === 0">
+          <td colspan="7" class="empty">No transactions found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-paginations *ngIf="inventoryService.pagination().totalPages > 1" [pagination]="inventoryService.pagination()" (pageChange)="onPageChange($event)"></app-paginations>
+
+  <div class="legend">
+    <h4>Transaction Types</h4>
+    <div class="legend-items">
+      <div class="legend-item">
+        <span class="type-badge type-in"><span class="type-icon">↑</span> IN</span>
+        <span class="legend-desc">Stock additions (purchases, returns)</span>
+      </div>
+      <div class="legend-item">
+        <span class="type-badge type-out"><span class="type-icon">↓</span> OUT</span>
+        <span class="legend-desc">Stock removals (sales, damages)</span>
+      </div>
+      <div class="legend-item">
+        <span class="type-badge type-adjustment"><span class="type-icon">↔</span> ADJUSTMENT</span>
+        <span class="legend-desc">Manual corrections</span>
+      </div>
+    </div>
+  </div>
+</div>

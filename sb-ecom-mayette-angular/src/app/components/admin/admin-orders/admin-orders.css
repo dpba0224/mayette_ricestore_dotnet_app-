@@ -1,0 +1,147 @@
+.admin-orders {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #9ca3af;
+  background: #1f2937;
+  border-radius: 12px;
+}
+
+.orders-table {
+  background: #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 1rem 1.25rem;
+  background: #374151;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #374151;
+  color: #d1d5db;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.order-id {
+  color: var(--custom-blue);
+  font-weight: 600;
+}
+
+.customer-email {
+  color: #fff;
+}
+
+.order-date {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.items-count {
+  color: #9ca3af;
+}
+
+.total {
+  color: #fff;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-delivered {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.status-shipped {
+  background: rgba(28, 100, 242, 0.15);
+  color: var(--custom-blue);
+}
+
+.status-pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.status-cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.status-default {
+  background: rgba(107, 114, 128, 0.15);
+  color: #9ca3af;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.5rem;
+  background: #374151;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.action-btn.view {
+  color: var(--custom-blue);
+}
+
+.action-btn.view:hover {
+  background: rgba(28, 100, 242, 0.2);
+}
+
+@media (max-width: 768px) {
+  .orders-table {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 700px;
+  }
+}

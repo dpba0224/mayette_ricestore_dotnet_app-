@@ -1,0 +1,11 @@
+<div class="admin-layout" [class.sidebar-collapsed]="!sidebarOpen()">
+  <app-sidebar
+    [items]="sidebarItems"
+    [isOpen]="sidebarOpen()"
+    (toggle)="toggleSidebar()"
+  ></app-sidebar>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

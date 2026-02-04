@@ -1,0 +1,33 @@
+<div class="address-list">
+  @if (addressService.isLoading()) {
+    <div class="loading">Loading addresses...</div>
+  } @else if (addressService.addresses().length === 0) {
+    <div class="empty-state">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <p>No addresses saved yet</p>
+      <span>Add a delivery address to continue</span>
+    </div>
+  } @else {
+    @for (address of addressService.addresses(); track address.addressId) {
+      <div class="address-card" [class.selected]="isSelected(address)" (click)="selectAddress(address)">
+        <div class="address-radio">
+          <div class="radio-inner"></div>
+        </div>
+        <div class="address-content">
+          <p class="address-line">{{ address.buildingName }}, {{ address.street }}</p>
+          <p class="address-line">{{ address.city }}, {{ address.state }} - {{ address.pincode }}</p>
+          <p class="address-line">{{ address.country }}</p>
+        </div>
+        <button class="delete-btn" (click)="deleteAddress($event, address.addressId)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+    }
+  }
+</div>

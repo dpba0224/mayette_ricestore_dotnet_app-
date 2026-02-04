@@ -1,0 +1,188 @@
+<div class="add-product-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Products
+    </button>
+    <h1>Add New Product</h1>
+    <p class="subtitle">Fill in the details to add a new product to your catalog</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="form-card">
+    <form class="product-form" (ngSubmit)="onSubmit()">
+      <!-- Image Upload Section -->
+      <div class="form-section">
+        <h2 class="section-title">Product Image</h2>
+        <div class="image-upload-area">
+          @if (imagePreview()) {
+            <div class="image-preview">
+              <img [src]="imagePreview()" alt="Product preview" />
+              <button type="button" class="remove-btn" (click)="removeSelectedImage()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+          } @else {
+            <label class="upload-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span class="upload-text">Click to upload image</span>
+              <span class="upload-hint">PNG, JPG up to 5MB</span>
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onImageSelected($event)"
+                hidden
+              />
+            </label>
+          }
+        </div>
+        @if (selectedImage()) {
+          <span class="file-info">Selected: {{ selectedImage()?.name }}</span>
+        }
+      </div>
+
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h2 class="section-title">Basic Information</h2>
+
+        <!-- Product Name -->
+        <div class="form-group">
+          <label for="productName">Product Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="productName"
+            [ngModel]="productName()"
+            (ngModelChange)="productName.set($event)"
+            name="productName"
+            placeholder="Enter product name"
+            required
+          />
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label for="category">Category <span class="required">*</span></label>
+          <select
+            id="category"
+            [ngModel]="selectedCategoryId()"
+            (ngModelChange)="selectedCategoryId.set($event)"
+            name="category"
+            required
+          >
+            <option [ngValue]="null" disabled>Select a category</option>
+            @for (category of categoryService.categories(); track category.categoryId) {
+              <option [ngValue]="category.categoryId">{{ category.categoryName }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea
+            id="description"
+            [ngModel]="description()"
+            (ngModelChange)="description.set($event)"
+            name="description"
+            placeholder="Enter product description (minimum 6 characters)"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="form-section">
+        <h2 class="section-title">Pricing</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Price (PHP) <span class="required">*</span></label>
+            <input
+              type="number"
+              id="price"
+              [ngModel]="price()"
+              (ngModelChange)="price.set($event)"
+              name="price"
+              placeholder="0.00"
+              step="0.01"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="discount">Discount (%)</label>
+            <input
+              type="number"
+              id="discount"
+              [ngModel]="discount()"
+              (ngModelChange)="discount.set($event)"
+              name="discount"
+              placeholder="0"
+              min="0"
+              max="100"
+            />
+          </div>
+        </div>
+
+        @if (discount() > 0 && price() > 0) {
+          <div class="discounted-price-preview">
+            <span class="label">Final Price:</span>
+            <span class="price">PHP {{ discountedPricePreview.toFixed(2) }}</span>
+            <span class="savings">({{ discount() }}% off)</span>
+          </div>
+        }
+      </div>
+
+      <!-- Inventory -->
+      <div class="form-section">
+        <h2 class="section-title">Inventory</h2>
+
+        <div class="form-group">
+          <label for="quantity">Stock Quantity <span class="required">*</span></label>
+          <input
+            type="number"
+            id="quantity"
+            [ngModel]="quantity()"
+            (ngModelChange)="quantity.set($event)"
+            name="quantity"
+            placeholder="0"
+            min="0"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="goBack()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-save"
+          [disabled]="isSubmitting() || productService.isUpdating()">
+          @if (isSubmitting() || productService.isUpdating()) {
+            <span class="spinner"></span>
+            Adding Product...
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 4v16m8-8H4"/>
+            </svg>
+            Add Product
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

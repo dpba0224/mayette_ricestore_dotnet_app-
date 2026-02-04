@@ -1,0 +1,94 @@
+<div class="inventory-stock">
+  <div class="page-header">
+    <h1>Stock Levels</h1>
+    <p>View and manage inventory stock levels</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search products..."
+        [ngModel]="searchKeyword()"
+        (ngModelChange)="searchKeyword.set($event)"
+        (keyup.enter)="onSearch()"
+      />
+      <button class="search-btn" (click)="onSearch()">Search</button>
+    </div>
+    <div class="filter-options">
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          [checked]="filterLowStock()"
+          (change)="toggleLowStockFilter()"
+        />
+        <span>Show Low Stock Only</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading" *ngIf="inventoryService.isLoading()">
+    <div class="spinner"></div>
+    <span>Loading inventory...</span>
+  </div>
+
+  <!-- Inventory Table -->
+  <div class="table-container" *ngIf="!inventoryService.isLoading()">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Batch</th>
+          <th>On Hand</th>
+          <th>Reserved</th>
+          <th>Available</th>
+          <th>Reorder Level</th>
+          <th>Unit Cost</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of inventoryService.inventory()">
+          <td class="product-cell">
+            <span class="product-name">{{ item.productName }}</span>
+          </td>
+          <td>{{ item.categoryName }}</td>
+          <td>{{ item.batchNumber || '-' }}</td>
+          <td class="qty-cell">{{ item.quantityOnHand }}</td>
+          <td class="qty-cell">{{ item.quantityReserved }}</td>
+          <td class="qty-cell">{{ item.availableQuantity }}</td>
+          <td class="qty-cell">{{ item.reorderLevel }}</td>
+          <td class="cost-cell">{{ item.unitCost | currency:'PHP':'symbol':'1.2-2' }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStockStatusClass(item)">
+              {{ getStockStatusText(item) }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button class="action-btn" title="Edit Reorder Level" (click)="updateReorderLevel(item)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="inventoryService.inventory().length === 0">
+          <td colspan="10" class="empty-state">
+            No inventory records found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <app-paginations
+    *ngIf="inventoryService.pagination().totalPages > 1"
+    [pagination]="inventoryService.pagination()"
+    (pageChange)="onPageChange($event)"
+  ></app-paginations>
+</div>

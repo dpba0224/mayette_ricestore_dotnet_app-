@@ -1,0 +1,91 @@
+@if (isLoading) {
+  <div class="payment-form-skeleton">
+    <app-skeleton width="100%" height="200px"></app-skeleton>
+  </div>
+} @else {
+  <div class="payment-form-container">
+    <form (ngSubmit)="onSubmit()" class="payment-form">
+      @if (errorMessage()) {
+        <div class="error-alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <div class="form-group">
+        <label for="cardholderName">Cardholder Name</label>
+        <input
+          type="text"
+          id="cardholderName"
+          [value]="cardholderName()"
+          (input)="cardholderName.set($any($event.target).value)"
+          placeholder="John Doe"
+          autocomplete="cc-name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <div class="card-input-wrapper">
+          <input
+            type="text"
+            id="cardNumber"
+            [value]="cardNumber()"
+            (input)="formatCardNumber($event)"
+            placeholder="1234 5678 9012 3456"
+            autocomplete="cc-number"
+          />
+          <div class="card-icons">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiryDate">Expiry Date</label>
+          <input
+            type="text"
+            id="expiryDate"
+            [value]="expiryDate()"
+            (input)="formatExpiryDate($event)"
+            placeholder="MM/YY"
+            autocomplete="cc-exp"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="cvc">CVC</label>
+          <input
+            type="text"
+            id="cvc"
+            [value]="cvc()"
+            (input)="formatCvc($event)"
+            placeholder="123"
+            autocomplete="cc-csc"
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="pay-button" [disabled]="isProcessing()">
+        @if (isProcessing()) {
+          <span class="spinner"></span>
+          <span>Processing...</span>
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          <span>Pay {{ formatPrice(totalPrice) }}</span>
+        }
+      </button>
+    </form>
+  </div>
+}

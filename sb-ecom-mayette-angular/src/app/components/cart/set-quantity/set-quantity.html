@@ -1,0 +1,20 @@
+<div class="quantity-container">
+  <div class="quantity-controls">
+    <button
+      class="quantity-btn"
+      [disabled]="quantity <= 1"
+      (click)="onDecrease()"
+    >
+      -
+    </button>
+
+    <div class="quantity-value">{{ quantity }}</div>
+
+    <button
+      class="quantity-btn"
+      (click)="onIncrease()"
+    >
+      +
+    </button>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="inventory-adjustments">
+  <div class="page-header">
+    <h1>Stock Adjustment</h1>
+    <p>Manually adjust inventory stock levels</p>
+  </div>
+
+  <div class="adjustment-form">
+    <div class="form-group">
+      <label>Product *</label>
+      <select [ngModel]="adjustment().productId" (ngModelChange)="updateField('productId', $event)">
+        <option [value]="0">Select a product</option>
+        <option *ngFor="let product of productService.products()" [value]="product.productId">
+          {{ product.productName }} (Current: {{ product.quantity }})
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Adjustment Type *</label>
+      <select [ngModel]="adjustment().adjustmentType" (ngModelChange)="updateField('adjustmentType', $event)">
+        <option *ngFor="let type of adjustmentTypes" [value]="type.value">{{ type.label }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Quantity *</label>
+      <input type="number" min="1" [ngModel]="adjustment().quantity" (ngModelChange)="updateField('quantity', $event)" placeholder="Enter quantity" />
+    </div>
+
+    <div class="form-group">
+      <label>Reason * (Required)</label>
+      <textarea [ngModel]="adjustment().reason" (ngModelChange)="updateField('reason', $event)" rows="4" placeholder="Explain the reason for this adjustment (e.g., damaged goods, inventory correction, return processing)"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-secondary" (click)="resetForm()">Reset</button>
+      <button class="btn-primary" (click)="submitAdjustment()" [disabled]="inventoryService.isLoading()">
+        {{ inventoryService.isLoading() ? 'Processing...' : 'Submit Adjustment' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="info-panel">
+    <h3>Adjustment Types</h3>
+    <ul>
+      <li><strong>Stock In:</strong> Add stock to inventory (e.g., found items, returns)</li>
+      <li><strong>Stock Out:</strong> Remove stock from inventory (e.g., damaged, expired)</li>
+      <li><strong>Adjustment:</strong> Correct inventory discrepancies</li>
+    </ul>
+    <p class="note">All adjustments require a reason and are logged in the transaction history.</p>
+  </div>
+</div>

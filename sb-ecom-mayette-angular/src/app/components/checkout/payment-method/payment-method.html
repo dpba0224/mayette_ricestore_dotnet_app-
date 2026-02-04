@@ -1,0 +1,46 @@
+<div class="payment-method-container">
+  <h2 class="payment-title">Select Payment Method</h2>
+
+  <div class="payment-options">
+    <label class="payment-option" [class.selected]="selectedMethod === 'stripe'">
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="stripe"
+        [checked]="selectedMethod === 'stripe'"
+        (change)="selectMethod('stripe')"
+      />
+      <div class="option-content">
+        <div class="option-icon stripe-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+        </div>
+        <span class="option-label">Stripe</span>
+        <span class="option-description">Credit/Debit Card</span>
+      </div>
+      <div class="radio-indicator"></div>
+    </label>
+
+    <label class="payment-option" [class.selected]="selectedMethod === 'paypal'">
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="paypal"
+        [checked]="selectedMethod === 'paypal'"
+        (change)="selectMethod('paypal')"
+      />
+      <div class="option-content">
+        <div class="option-icon paypal-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.217a.768.768 0 0 1 .757-.645h6.989c2.313 0 4.006.548 5.031 1.629.963 1.016 1.352 2.406 1.156 4.132-.024.212-.061.425-.107.637-.614 2.895-2.621 4.703-5.664 5.107-.317.042-.649.063-.993.063H9.56a.768.768 0 0 0-.758.645l-.964 5.507a.641.641 0 0 1-.633.54l-.129.005z"/>
+          </svg>
+        </div>
+        <span class="option-label">PayPal</span>
+        <span class="option-description">Pay with PayPal account</span>
+      </div>
+      <div class="radio-indicator"></div>
+    </label>
+  </div>
+</div>

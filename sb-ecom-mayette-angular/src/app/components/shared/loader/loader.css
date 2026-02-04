@@ -1,0 +1,57 @@
+/* ===== Loader Container ===== */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 400px;
+  padding: var(--spacing-3xl);
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+/* ===== Dots Loader ===== */
+.dots-loader {
+  display: flex;
+  gap: 10px;
+}
+
+.dots-loader span {
+  width: 14px;
+  height: 14px;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-full);
+  animation: bounce 0.6s infinite alternate;
+}
+
+.dots-loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots-loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-16px);
+    opacity: 0.6;
+  }
+}
+
+/* ===== Loader Text ===== */
+.loader-text {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+}

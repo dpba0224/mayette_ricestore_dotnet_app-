@@ -1,0 +1,41 @@
+.paypal-unavailable-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24rem;
+  padding: 2rem;
+}
+
+.alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 400px;
+  padding: 1.25rem;
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 0.5rem;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  color: #d97706;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #92400e;
+  margin: 0 0 0.5rem 0;
+}
+
+.alert-message {
+  font-size: 0.875rem;
+  color: #a16207;
+  margin: 0;
+  line-height: 1.5;
+}

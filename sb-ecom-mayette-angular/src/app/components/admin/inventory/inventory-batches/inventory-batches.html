@@ -1,0 +1,100 @@
+<div class="inventory-batches">
+  <div class="page-header">
+    <div>
+      <h1>Batch Management</h1>
+      <p>Track and manage inventory batches by category</p>
+    </div>
+    <button class="add-btn" (click)="openCreateModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+      </svg>
+      New Batch
+    </button>
+  </div>
+
+  <div class="filters-bar">
+    <label class="filter-checkbox">
+      <input type="checkbox" [checked]="showExpiringOnly()" (change)="toggleExpiringFilter()" />
+      <span>Show expiring batches only (next 30 days)</span>
+    </label>
+  </div>
+
+  <div class="loading" *ngIf="inventoryService.isLoading()">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="batches-grid" *ngIf="!inventoryService.isLoading()">
+    <div class="batch-card" *ngFor="let batch of inventoryService.batches()" [ngClass]="getExpiryStatus(batch.expirationDate)">
+      <div class="batch-header">
+        <span class="batch-number">{{ batch.batchNumber }}</span>
+        <span class="expiry-badge" *ngIf="isExpired(batch.expirationDate)">Expired</span>
+        <span class="expiry-badge warning" *ngIf="isExpiringSoon(batch.expirationDate)">Expiring Soon</span>
+      </div>
+      <div class="batch-body">
+        <div class="batch-info">
+          <span class="label">Category</span>
+          <span class="value">{{ batch.categoryName || 'N/A' }}</span>
+        </div>
+        <div class="batch-info">
+          <span class="label">Manufacturing Date</span>
+          <span class="value">{{ formatDate(batch.manufacturingDate) }}</span>
+        </div>
+        <div class="batch-info">
+          <span class="label">Expiration Date</span>
+          <span class="value" [class.text-danger]="isExpired(batch.expirationDate)" [class.text-warning]="isExpiringSoon(batch.expirationDate)">
+            {{ formatDate(batch.expirationDate) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="inventoryService.batches().length === 0">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+      </svg>
+      <p>No batches found</p>
+      <button class="add-btn small" (click)="openCreateModal()">Create First Batch</button>
+    </div>
+  </div>
+
+  <app-paginations *ngIf="inventoryService.pagination().totalPages > 1" [pagination]="inventoryService.pagination()" (pageChange)="onPageChange($event)"></app-paginations>
+
+  <!-- Create Modal -->
+  <div class="modal-overlay" *ngIf="showCreateModal()" (click)="closeCreateModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Create New Batch</h2>
+        <button class="close-btn" (click)="closeCreateModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Batch Number *</label>
+          <input type="text" [ngModel]="newBatch().batchNumber" (ngModelChange)="updateBatchNumber($event)" placeholder="Enter batch number" />
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select [ngModel]="newBatch().categoryId" (ngModelChange)="updateCategoryId($event)">
+            <option [value]="0">Select Category</option>
+            <option [value]="1">Electronics</option>
+            <option [value]="2">Clothing</option>
+            <option [value]="3">Home & Garden</option>
+            <option [value]="4">Sports</option>
+            <option [value]="5">Books</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Manufacturing Date</label>
+          <input type="date" [ngModel]="newBatch().manufacturingDate" (ngModelChange)="updateManufacturingDate($event)" />
+        </div>
+        <div class="form-group">
+          <label>Expiration Date</label>
+          <input type="date" [ngModel]="newBatch().expirationDate" (ngModelChange)="updateExpirationDate($event)" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeCreateModal()">Cancel</button>
+        <button class="btn-primary" (click)="createBatch()">Create Batch</button>
+      </div>
+    </div>
+  </div>
+</div>

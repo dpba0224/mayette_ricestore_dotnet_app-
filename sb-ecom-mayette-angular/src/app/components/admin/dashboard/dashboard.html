@@ -1,0 +1,137 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Welcome to the admin panel</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon products">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path [attr.d]="getStatIcon('products')"></path>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats().totalProducts }}</span>
+        <span class="stat-label">Total Products</span>
+      </div>
+      <a routerLink="/admin/products" class="stat-link">View all</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orders">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path [attr.d]="getStatIcon('orders')"></path>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats().totalOrders }}</span>
+        <span class="stat-label">Total Orders</span>
+      </div>
+      <a routerLink="/admin/orders" class="stat-link">View all</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon categories">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path [attr.d]="getStatIcon('categories')"></path>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats().totalCategories }}</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <a routerLink="/admin/categories" class="stat-link">View all</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon revenue">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path [attr.d]="getStatIcon('revenue')"></path>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">${{ stats().totalRevenue.toFixed(2) }}</span>
+        <span class="stat-label">Total Revenue</span>
+      </div>
+    </div>
+
+    <div class="stat-card" [class.alert]="inventoryService.lowStockCount() > 0">
+      <div class="stat-icon low-stock">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path [attr.d]="getStatIcon('lowStock')"></path>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ inventoryService.lowStockCount() }}</span>
+        <span class="stat-label">Low Stock Items</span>
+      </div>
+      <a routerLink="/admin/inventory/stock" class="stat-link">View all</a>
+    </div>
+  </div>
+
+  <!-- Low Stock Alerts Section -->
+  @if (inventoryService.lowStockAlerts().length > 0) {
+    <div class="alerts-section">
+      <div class="alerts-header">
+        <h2>Low Stock Alerts</h2>
+        <a routerLink="/admin/inventory/stock" class="view-all-link">View All</a>
+      </div>
+      <div class="alerts-list">
+        @for (alert of inventoryService.lowStockAlerts(); track alert.productId) {
+          <div class="alert-item" [class]="getStockStatus(alert.currentQuantity, alert.reorderLevel)">
+            <div class="alert-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path [attr.d]="getStatIcon('lowStock')"></path>
+              </svg>
+            </div>
+            <div class="alert-content">
+              <span class="alert-product">{{ alert.productName }}</span>
+              <span class="alert-details">
+                Current: <strong>{{ alert.currentQuantity }}</strong> | Threshold: {{ alert.reorderLevel }}
+              </span>
+            </div>
+            <div class="alert-status">
+              @if (alert.currentQuantity === 0) {
+                <span class="status-badge out-of-stock">Out of Stock</span>
+              } @else {
+                <span class="status-badge low">Low Stock</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/admin/products" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 4v16m8-8H4"></path>
+        </svg>
+        <span>Add Product</span>
+      </a>
+      <a routerLink="/admin/categories" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 4v16m8-8H4"></path>
+        </svg>
+        <span>Add Category</span>
+      </a>
+      <a routerLink="/admin/orders" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+        </svg>
+        <span>View Orders</span>
+      </a>
+      <a routerLink="/" class="action-card">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Go to Store</span>
+      </a>
+    </div>
+  </div>
+</div>

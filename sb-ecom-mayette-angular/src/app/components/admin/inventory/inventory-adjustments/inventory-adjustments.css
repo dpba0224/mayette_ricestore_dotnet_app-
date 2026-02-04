@@ -1,0 +1,18 @@
+.inventory-adjustments { padding: 1.5rem; max-width: 800px; }
+.page-header { margin-bottom: 1.5rem; }
+.page-header h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem 0; }
+.page-header p { color: var(--text-secondary); margin: 0; }
+.adjustment-form { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-primary); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 1rem; }
+.form-group textarea { resize: vertical; }
+.form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+.btn-secondary { padding: 0.75rem 1.5rem; background: transparent; border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; color: var(--text-primary); }
+.btn-primary { padding: 0.75rem 1.5rem; background: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.info-panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; }
+.info-panel h3 { font-size: 1rem; font-weight: 600; margin: 0 0 1rem 0; }
+.info-panel ul { margin: 0 0 1rem 0; padding-left: 1.25rem; }
+.info-panel li { margin-bottom: 0.5rem; color: var(--text-secondary); }
+.info-panel .note { font-size: 0.875rem; color: var(--text-secondary); margin: 0; padding: 0.75rem; background: var(--bg-tertiary); border-radius: 6px; }

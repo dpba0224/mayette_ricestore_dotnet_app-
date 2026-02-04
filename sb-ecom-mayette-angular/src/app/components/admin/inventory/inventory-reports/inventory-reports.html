@@ -1,0 +1,88 @@
+<div class="inventory-reports">
+  <div class="page-header">
+    <h1>Inventory Reports</h1>
+    <p>Generate and export inventory reports</p>
+  </div>
+
+  <div class="reports-layout">
+    <div class="report-selector">
+      <h3>Select Report Type</h3>
+      <div class="report-options">
+        <div class="report-option" *ngFor="let report of reportTypes" [class.selected]="selectedReport() === report.value" (click)="selectReport(report.value)">
+          <div class="report-option-header">
+            <span class="radio" [class.checked]="selectedReport() === report.value"></span>
+            <span class="report-label">{{ report.label }}</span>
+          </div>
+          <p class="report-description">{{ report.description }}</p>
+        </div>
+      </div>
+
+      <div class="date-filters" *ngIf="needsDateRange()">
+        <h4>Date Range</h4>
+        <div class="date-inputs">
+          <div class="form-group">
+            <label>From</label>
+            <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event)" />
+          </div>
+          <div class="form-group">
+            <label>To</label>
+            <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event)" />
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" (click)="generateReport()" [disabled]="reportService.isLoading()">
+        {{ reportService.isLoading() ? 'Generating...' : 'Generate Report' }}
+      </button>
+    </div>
+
+    <div class="report-preview">
+      <div class="preview-header" *ngIf="reportData().length > 0">
+        <h3>{{ getReportLabel() }}</h3>
+        <button class="export-btn" (click)="exportReport()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Export CSV
+        </button>
+      </div>
+
+      <div class="loading" *ngIf="reportService.isLoading()">
+        <div class="spinner"></div>
+        <p>Generating report...</p>
+      </div>
+
+      <div class="empty-preview" *ngIf="!reportService.isLoading() && reportData().length === 0">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <p>Select a report type and click "Generate Report" to view data</p>
+      </div>
+
+      <div class="table-container" *ngIf="!reportService.isLoading() && reportData().length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th *ngFor="let key of reportColumns()">{{ key }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of reportData()">
+              <td *ngFor="let key of reportColumns()">
+                <span *ngIf="key.toLowerCase().includes('amount') || key.toLowerCase().includes('cost') || key.toLowerCase().includes('value')">
+                  {{ formatCurrency(row[key]) }}
+                </span>
+                <span *ngIf="key.toLowerCase().includes('date') && !key.toLowerCase().includes('amount')">
+                  {{ formatDate(row[key]) }}
+                </span>
+                <span *ngIf="!key.toLowerCase().includes('amount') && !key.toLowerCase().includes('cost') && !key.toLowerCase().includes('value') && !key.toLowerCase().includes('date')">
+                  {{ row[key] }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

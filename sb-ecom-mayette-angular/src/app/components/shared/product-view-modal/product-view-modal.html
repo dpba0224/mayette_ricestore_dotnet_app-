@@ -1,0 +1,59 @@
+@if (open) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)">
+    <div class="modal-container">
+      <div class="modal-content">
+        <!-- Image -->
+        @if (product.image) {
+          <div class="modal-image-container">
+            <img [src]="product.image" [alt]="product.productName" />
+          </div>
+        }
+
+        <!-- Product Details -->
+        <div class="modal-details">
+          <h1 class="modal-title">{{ product.productName }}</h1>
+
+          <div class="modal-price-status">
+            <!-- Price -->
+            @if (product.discountedPrice) {
+              <div class="price-container">
+                <span class="original-price">₱ {{ product.price | number:'1.2-2' }}</span>
+                <span class="discounted-price">₱ {{ product.discountedPrice | number:'1.2-2' }}</span>
+              </div>
+            } @else {
+              <div class="price-container">
+                <span class="discounted-price">₱ {{ product.price | number:'1.2-2' }}</span>
+              </div>
+            }
+
+            <!-- Status -->
+            @if (isAvailable) {
+              <app-status
+                text="In Stock"
+                iconType="check"
+                bg="bg-teal"
+                color="text-teal"
+              />
+            } @else {
+              <app-status
+                text="Out of Stock"
+                iconType="close"
+                bg="bg-rose"
+                color="text-rose"
+              />
+            }
+          </div>
+
+          <hr class="divider" />
+
+          <p class="modal-description">{{ product.description }}</p>
+        </div>
+
+        <!-- Close Button -->
+        <div class="modal-actions">
+          <button class="close-btn" (click)="onClose()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
